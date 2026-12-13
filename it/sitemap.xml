@@ -4,6 +4,16 @@
   <url>
     <loc>https://pascalctf.github.io/it/tags/ai/</loc>
     <lastmod>2026-01-31T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://pascalctf.github.io/en/tags/ai/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="it"
+                href="https://pascalctf.github.io/it/tags/ai/"
+                />
   </url><url>
     <loc>https://pascalctf.github.io/it/tags/binary/</loc>
     <lastmod>2026-01-31T00:00:00+00:00</lastmod>
@@ -72,6 +82,16 @@
   </url><url>
     <loc>https://pascalctf.github.io/it/ctf/pascalctf2026/</loc>
     <lastmod>2026-01-31T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://pascalctf.github.io/en/ctf/pascalctf2026/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="it"
+                href="https://pascalctf.github.io/it/ctf/pascalctf2026/"
+                />
   </url><url>
     <loc>https://pascalctf.github.io/it/tags/pascalctf/</loc>
     <lastmod>2026-01-31T00:00:00+00:00</lastmod>
@@ -88,6 +108,16 @@
   </url><url>
     <loc>https://pascalctf.github.io/it/tags/pascalctf2026/</loc>
     <lastmod>2026-01-31T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://pascalctf.github.io/en/tags/pascalctf2026/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="it"
+                href="https://pascalctf.github.io/it/tags/pascalctf2026/"
+                />
   </url><url>
     <loc>https://pascalctf.github.io/it/tags/</loc>
     <lastmod>2026-01-31T00:00:00+00:00</lastmod>
