@@ -1,4 +1,38 @@
 years:
+  - year: 2027
+    items:
+      - name: Maggioli
+        url: https://maggioli.it
+        logo: 
+          dark: /images/sponsors/maggioli-dark.svg
+          light: /images/sponsors/maggioli-light.svg
+        links:
+          site: https://maggioli.it
+          linkedin: https://www.linkedin.com/company/gruppo-maggioli
+      - name: VEM Sistemi
+        url: https://vem.com/
+        logo: 
+          dark: /images/sponsors/vem-dark.svg
+          light: /images/sponsors/vem-light.svg
+        links:
+          site: https://vem.com/
+          linkedin: https://www.linkedin.com/company/vem-sistemi-spa/
+      - name: Flashstart
+        url: https://flashstart.com
+        logo: 
+          dark: /images/sponsors/flashstart-dark.svg
+          light: /images/sponsors/flashstart-light.svg
+        links:
+          site: https://flashstart.com
+          linkedin: https://linkedin.com/company/flashstart
+      - name: T-Consulting
+        url: https://www.t-consulting.it/
+        logo:
+          dark: /images/sponsors/t-consulting-dark.svg
+          light: /images/sponsors/t-consulting-light.svg
+        links:
+          site: https://www.t-consulting.it/
+          linkedin: https://www.linkedin.com/company/t-consulting-srl/
   - year: 2026
     items:
       - name: Maggioli
