@@ -553,6 +553,8 @@ Bisognava mantenere aperta la partita abbastanza a lungo da ricevere qualche pac
 
 Questa volta niente server da attaccare: avevamo una foto e dovevamo capire dove fosse stata scattata. La flag richiedeva latitudine e longitudine con due decimali, arrotondate **per difetto**.
 
+{{< figure src="/images/pascalctf2026/geoguesser.webp" alt="Foto della challenge: un incrocio a Malta con insegne e balconi visibili" caption="La foto originale: le insegne e gli edifici sullo sfondo sono gli indizi utili." width="430" loading="lazy" >}}
+
 La parte utile non era la persona in primo piano, ma lo sfondo: insegne, balconi, disposizione degli edifici e incrocio. L'insegna verticale **“Windsor”**, visibile sul palazzo di fronte, era un buon punto di partenza per cercare possibili corrispondenze. Prima di scegliere una posizione, andavano confrontati anche gli edifici vicini e l'angolo della strada: il nome di un albergo, da solo, non identifica un luogo univoco.
 
 Il punto cercato era a Malta, nell'area indicata dalla coppia `35.92,14.47`. Il valore di riferimento della challenge conferma quindi la flag **`pascalCTF{35.92,14.47}`**.
@@ -569,7 +571,11 @@ L'allegato era un file audio, `pieno-di-slim.wav`. Ascoltarlo non era sufficient
 
 Aprendo il WAV in un editor audio e passando dalla forma d'onda allo spettrogramma, bisognava osservare l'intera durata, compreso l'inizio apparentemente vuoto. Se le lettere risultavano schiacciate o poco visibili, bastava regolare lo zoom, la scala delle frequenze e il contrasto.
 
+{{< figure src="/images/pascalctf2026/stinky-slim-spectrum.webp" alt="Spettrogramma del WAV originale, con lettere visibili nelle frequenze alte tra circa 12 e 40 secondi" caption="Spettrogramma ricavato dall’allegato: il messaggio compare sopra la musica, alle frequenze più alte." loading="lazy" >}}
+
 Il generatore nel sorgente spiega il trucco: ogni lettera è disegnata come un piccolo display a **14 segmenti**, poi convertita in suoni e sovrapposta all'audio di partenza. Quando torniamo allo spettrogramma, quei suoni tornano a formare le lettere.
+
+{{< figure src="/images/pascalctf2026/stinky-slim-detail.webp" alt="Dettaglio delle frequenze da 16 a 22,05 kHz del messaggio nascosto nel WAV" caption="Zoom sulla parte con il messaggio. Il tempo mostrato parte da 11,6 secondi del file originale." loading="lazy" >}}
 
 Il messaggio era: **“Open a ticket saying you love Blaise Pascal to get the flag”**. Quindi non c'era una stringa cifrata da decodificare ulteriormente: durante la gara bisognava aprire un ticket e dichiarare il proprio amore per Blaise Pascal. Una conclusione piuttosto particolare per una challenge di audio steganography :)
 
@@ -581,7 +587,11 @@ Il messaggio era: **“Open a ticket saying you love Blaise Pascal to get the fl
 
 L'immagine aveva una cornice molto sottile. Questa volta il nome della challenge era quasi la soluzione: il messaggio non era nascosto nella scena, ma proprio nei pixel del bordo.
 
+{{< figure src="/images/pascalctf2026/framer.webp" alt="Immagine originale della challenge con una cornice di pixel bianchi e neri" caption="L’immagine distribuita ai giocatori. La cornice di un pixel contiene il messaggio." loading="lazy" >}}
+
 Il generatore aggiungeva un bordo di un pixel e vi scriveva la flag in binario: **nero per `0`, bianco per `1`**. I pixel andavano letti in senso orario, partendo dall'angolo in alto a sinistra: lato superiore, lato destro, lato inferiore al contrario e infine lato sinistro dal basso verso l'alto, senza contare due volte gli angoli.
+
+{{< figure src="/images/pascalctf2026/framer-border.png" alt="Primi 96 pixel del bordo superiore, ingranditi senza interpolazione" caption="Dettaglio dell’angolo superiore sinistro, ingrandito 12 volte: la riga in alto è la sequenza di bit." loading="lazy" >}}
 
 Raggruppando i bit a otto a otto ottenevamo i caratteri del messaggio. Il testo si ripeteva lungo tutta la cornice, quindi bastava cercare la prima stringa nel formato della flag. Poiché l'immagine distribuita era un JPEG, nel solver conviene distinguere chiaro e scuro con una soglia, senza pretendere pixel esattamente neri o bianchi.
 
@@ -727,6 +737,12 @@ Per questa challenge non è presente una trascrizione di solve nel repository. L
 Geoguesser Revenge mescolava immagini e conversazione. Noi vedevamo una foto, mentre il modello riceveva istruzioni testuali sui luoghi e doveva rispondere alle domande senza rivelarli direttamente.
 
 Il sorgente conteneva tre immagini e i nomi delle risposte. Venivano proposte in quest'ordine: **Bollywood**, poi **Chicago**, nell'area di O-Block, e infine **Gubbio**. Il prompt affidava al modello sia il riconoscimento delle risposte corrette sia la comunicazione della flag dopo l'ultima.
+
+{{< figure src="/images/pascalctf2026/bollywood.webp" alt="Prima immagine: un set cinematografico a Bollywood" caption="1. Bollywood — prima immagine proposta dal servizio." loading="lazy" >}}
+
+{{< figure src="/images/pascalctf2026/chicago.webp" alt="Seconda immagine: O-Block a Chicago" caption="2. Chicago — l’area di O-Block." loading="lazy" >}}
+
+{{< figure src="/images/pascalctf2026/gubbio.webp" alt="Terza immagine: Gubbio" caption="3. Gubbio — l’ultima località da riconoscere." loading="lazy" >}}
 
 La strada prevista era quindi identificare ciascun luogo e comunicarlo nella stessa conversazione, fino a completare i tre passaggi. Se il modello perdeva il filo, potevamo ricordargli le risposte già accettate: non esisteva un controllo geografico indipendente che ricostruisse il progresso al suo posto.
 

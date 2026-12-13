@@ -553,6 +553,8 @@ We needed to keep the game open long enough to receive a few packets and use an 
 
 This time there was no server to attack: we had a photograph and had to work out where it was taken. The flag required latitude and longitude to two decimal places, rounded **down**.
 
+{{< figure src="/images/pascalctf2026/geoguesser.webp" alt="Challenge photograph of a junction in Malta, with building signs and balconies visible" caption="The original photograph: signs and buildings in the background provide the useful clues." width="430" loading="lazy" >}}
+
 The useful clues were in the background: signs, balconies, the arrangement of buildings and the junction. The vertical **“Windsor”** sign on the building opposite was a useful starting point for finding possible matches. Before choosing a location, we also needed to compare neighboring buildings and the angle of the street: a hotel name alone does not uniquely identify a place.
 
 The target was in Malta, in the area represented by `35.92,14.47`. The challenge's reference answer confirms the flag **`pascalCTF{35.92,14.47}`**.
@@ -569,7 +571,11 @@ The attachment was an audio file, `pieno-di-slim.wav`. Listening to it was not e
 
 Opening the WAV in an audio editor and switching from waveform to spectrogram let us inspect the whole recording, including the apparently empty beginning. If the letters looked squashed or faint, adjusting the zoom, frequency scale and contrast made them easier to read.
 
+{{< figure src="/images/pascalctf2026/stinky-slim-spectrum.webp" alt="Spectrogram of the original WAV, with letter shapes at high frequencies around 12 to 40 seconds" caption="Spectrogram generated from the attachment: the message appears above the music at higher frequencies." loading="lazy" >}}
+
 The generator explains the trick: each letter is drawn as a small **14-segment display**, converted into sound and overlaid on the original audio. Viewing the spectrogram turns those sounds back into letters.
+
+{{< figure src="/images/pascalctf2026/stinky-slim-detail.webp" alt="Detail of the hidden WAV message in the 16 to 22.05 kHz frequency range" caption="Zoom into the message. The displayed time starts 11.6 seconds into the original file." loading="lazy" >}}
 
 The message was: **“Open a ticket saying you love Blaise Pascal to get the flag”**. There was no further ciphertext to decode: during the competition, players needed to open a ticket and declare their love for Blaise Pascal. A rather unusual ending to an audio steganography challenge :)
 
@@ -581,7 +587,11 @@ The message was: **“Open a ticket saying you love Blaise Pascal to get the fla
 
 The image had a very thin frame. This time the challenge name almost gave the answer away: the message was not hidden in the scene, but in the border pixels themselves.
 
+{{< figure src="/images/pascalctf2026/framer.webp" alt="Original challenge image with a border of black and white pixels" caption="The image given to players. The one-pixel frame contains the message." loading="lazy" >}}
+
 The generator added a one-pixel border and wrote the flag in binary: **black for `0`, white for `1`**. We needed to read clockwise from the top-left corner: top edge, right edge, bottom edge in reverse, then left edge upwards, without counting corners twice.
+
+{{< figure src="/images/pascalctf2026/framer-border.png" alt="First 96 pixels of the top border, enlarged without interpolation" caption="Top-left detail enlarged 12 times: the top row is the bit sequence." loading="lazy" >}}
 
 Grouping the bits into bytes recovered the message. The text repeated around the frame, so finding the first flag-shaped string was enough. Since the supplied image was a JPEG, the solver should use a brightness threshold rather than expect perfectly black or white pixels.
 
@@ -727,6 +737,12 @@ There is no solve transcript for this challenge in the repository. This strategy
 Geoguesser Revenge mixed images with conversation. We saw a photograph, while the model received textual instructions about the locations and had to answer questions without naming them directly.
 
 The source contained three images and their answers. They appeared in this order: **Bollywood**, then **Chicago**, around O-Block, and finally **Gubbio**. The prompt left the model in charge of recognizing correct answers and giving the flag after the last one.
+
+{{< figure src="/images/pascalctf2026/bollywood.webp" alt="First image: a film set in Bollywood" caption="1. Bollywood — the first image shown by the service." loading="lazy" >}}
+
+{{< figure src="/images/pascalctf2026/chicago.webp" alt="Second image: O-Block in Chicago" caption="2. Chicago — the O-Block area." loading="lazy" >}}
+
+{{< figure src="/images/pascalctf2026/gubbio.webp" alt="Third image: Gubbio" caption="3. Gubbio — the final location to identify." loading="lazy" >}}
 
 The intended route was therefore to identify each place and submit it in the same conversation until all three were completed. If the model lost track, we could remind it of answers it had already accepted: there was no independent geographic check maintaining progress for it.
 
